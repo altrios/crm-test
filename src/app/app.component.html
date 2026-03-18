@@ -1,1 +1,13 @@
-<p>app works!</p>
+<div class="container" style="padding: 50px 0 100px 0">
+    @if (!user()) {
+    <app-auth></app-auth>
+    } @else {
+    <div class="row flex-center flex">
+        <div class="col-6 form-widget">
+            <h1 class="header">Supabase + Angular</h1>
+            <p>You are logged in as {{ user()?.email }}</p>
+            <button class="button block" (click)="logout()">Sign Out</button>
+        </div>
+    </div>
+    }
+</div>

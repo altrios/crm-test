@@ -1,0 +1,21 @@
+<div class="auth-wrapper">
+
+    @if (isSignUp()) {
+    <h2>Crear cuenta nueva</h2>
+    <form [formGroup]="authForm" (ngSubmit)="handleSignUp()">
+        <input type="email" formControlName="email" placeholder="Email" />
+        <input type="password" formControlName="password" placeholder="Crea una contraseña" />
+        <button type="submit" [disabled]="loading()">Registrarse</button>
+    </form>
+    <p (click)="toggleMode()">¿Ya tienes cuenta? Inicia sesión</p>
+
+    } @else {
+    <h2>Bienvenido de nuevo</h2>
+    <form [formGroup]="authForm" (ngSubmit)="handleMagicLink()">
+        <input type="email" formControlName="email" placeholder="Tu email" />
+        <button type="submit" [disabled]="loading()">Entrar con Enlace Mágico</button>
+    </form>
+    <p (click)="toggleMode()">¿No tienes cuenta? Regístrate aquí</p>
+    }
+
+</div>

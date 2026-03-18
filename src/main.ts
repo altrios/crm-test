@@ -1,7 +1,10 @@
-import { platformBrowser } from '@angular/platform-browser';
-import { AppModule } from './app/app-module';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import { provideBrowserGlobalErrorListeners } from '@angular/core';
 
-platformBrowser().bootstrapModule(AppModule, {
-  
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+  ]
 })
   .catch(err => console.error(err));
